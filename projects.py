@@ -33,10 +33,10 @@ print("best day index :=" ,best_index)
 print("best sales value :=" ,best_value)
 
 # Task 5. Find the worst sales day — display both the day number (index) and the sales value (use argmin).
-best_index = np.argmin(sales)
-best_value = sales[best_index]
-print("best index is :=",best_index)
-print("best value is :=",best_value)
+worst_index = np.argmin(sales)
+worst_value = sales[best_index]
+print("best index is :=",worst_index)
+print("best value is :=",worst_value)
 
 # Task 6. Count how many days had sales ABOVE the monthly average (use boolean indexing)
 sales = np.array([
@@ -62,14 +62,14 @@ print(len(salary_below))
 sales_values = np.array([
     12000 , 13000, 14000 , 50000 , 40000 , 30000 , 21000 , 25000
 ])
-filtered = sales_values[(sales_values > 20000) & (sales_values < 30000)]
+filtered = sales_values[(sales_values > 20000) & (sales_values < 35000)]
 print(filtered)
 
 # Task 9. Display all days where sales were either below 10,000 OR above 40,000 (use the | operator)
 sales = np.array([
     10000 , 12000 , 14000, 35000 , 26000 , 49000
 ])
-sales_days = sales[(sales > 10000) | (sales < 40000)]
+sales_days = sales[(sales > 10000) || (sales < 40000)]
 print("sales is :=",sales_days)
 print(len(sales_days)) 
 
@@ -77,12 +77,10 @@ print(len(sales_days))
 salary = np.array([
     10000 , 20000 , 40000 , 60000 , 50000
 ])
-sales = np.where
-(
+sales = np.where(
     salary >= 30000,
     "target archieved",
-    "target missed"
-)
+    "target missed")
 print(sales)
 # print(np.count)
 
@@ -165,10 +163,8 @@ replace_sales = np.where(
 print("sales is :=" , sales)
 print("replace sales is" , replace_sales)
 
-original_total = np.sum(sales)
 replace_total = np.sum(sales)
 
-print("original total is :=" , original_total)
 print("replace total is :=" , replace_total)
 
 # Task 17. Reshape the 30-day sales array into a 6x5 matrix (6 weeks x 5 working days). Calculate the total sales of each week (use axis)
@@ -196,4 +192,6 @@ print("total sum is :=",total_sum)
 print("first row ave is :=",week_avg)
 
 best_day = np.argmax(week_avg)
+
+print("best day is :=",best_day)
 
