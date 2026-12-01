@@ -81,13 +81,9 @@ sales = np.array([
     [10000, 20000, 30000],
     [80000, 10000, 70000]
 ])
-
-sales_below = sales[sales < 20000]
-
-print("\nTASK 7")
-print("Slow Day Sales:", sales_below)
-print("Number of Slow sales values:", len(sales_below))
-
+salary_below = salary[salary < 20000]
+print("below salary is :=" , salary_below)
+print(len(salary_below))
 
 # Task 8. Filter sales between 20,000 and 35,000
 
@@ -296,17 +292,11 @@ sales = np.array([
 
 total_sum = sales.reshape(6, 5)
 
-week_avg = np.average(total_sum, axis=0)
+week_avg = np.average(total_sum , axis = 0)
 
-weekday_names = np.array([
-    "Monday", "Tuesday", "Wednesday",
-    "Thursday", "Friday"
-])
+
+print("total sum is :=",total_sum)
+print("first row ave is :=",week_avg)
 
 best_day = np.argmax(week_avg)
 
-print("\nTASK 18")
-print("Sales Matrix:", total_sum)
-print("Weekday Average Sales:", week_avg)
-print("Best Performing Weekday:", weekday_names[best_day])
-print("Best Weekday Average:", week_avg[best_day])
