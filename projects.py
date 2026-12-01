@@ -81,9 +81,9 @@ sales = np.array([
     [10000, 20000, 30000],
     [80000, 10000, 70000]
 ])
-salary_below = salary[salary < 20000]
-print("below salary is :=" , salary_below)
-print(len(salary_below))
+sales_below = sales[sales < 20000]
+print("below sales is :-", sales_below)
+print(len(sales_below))
 
 # Task 8. Filter sales between 20,000 and 35,000
 
