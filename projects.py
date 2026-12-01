@@ -1,3 +1,4 @@
+
 import numpy as np
 
 # Project Tasks
@@ -5,193 +6,307 @@ import numpy as np
 # Task 1. Display the sales data along with its shape, size, ndim, and dtype
 
 sales = np.array([
-    [101 , 102 , 103],
-    [106 , 105 ,104],
-    [109 , 304 , 203]
+    [101, 102, 103],
+    [106, 105, 104],
+    [109, 304, 203]
 ])
-print(sales.shape)
-print(sales.size)
-print(sales.ndim)
-print(sales.dtype)
 
-# Task 2. Calculate the total revenue of the month (sum of all 30 days).
+print("\nTASK 1")
+print("Sales Data:", sales)
+print("Shape:", sales.shape)
+print("Size:", sales.size)
+print("Dimensions:", sales.ndim)
+print("Data Type:", sales.dtype)
+
+
+# Task 2. Calculate the total revenue of the month
+
 sales = np.array([
     120, 150, 180, 200, 175, 160, 140, 190, 210, 180,
     170, 160, 200, 220, 190, 175, 185, 195, 210, 230,
     200, 180, 190, 220, 210, 200, 190, 180, 215, 250
 ])
 
-print(np.sum(sales))
+print("\nTASK 2")
+print("Total Revenue:", np.sum(sales))
 
-# Task 3. Calculate the average daily sales.    
-print(np.average(sales))
 
-# Task 4. Find the best sales day — display both the day number (index) and the sales value (use argmax).
+# Task 3. Calculate the average daily sales
+
+print("\nTASK 3")
+print("Average Sales:", np.average(sales))
+
+
+# Task 4. Find the best sales day using argmax
+
+print("\nTASK 4")
 best_index = np.argmax(sales)
 best_value = sales[best_index]
-print("best day index :=" ,best_index)
-print("best sales value :=" ,best_value)
 
-# Task 5. Find the worst sales day — display both the day number (index) and the sales value (use argmin).
+print("Best Day Index:", best_index)
+print("Best Day Number:", best_index + 1)
+print("Best Sales Value:", best_value)
+
+
+# Task 5. Find the worst sales day using argmin
+
+print("\nTASK 5")
 worst_index = np.argmin(sales)
-worst_value = sales[best_index]
-print("best index is :=",worst_index)
-print("best value is :=",worst_value)
+worst_value = sales[worst_index]
 
-# Task 6. Count how many days had sales ABOVE the monthly average (use boolean indexing)
+print("Worst Day Index:", worst_index)
+print("Worst Day Number:", worst_index + 1)
+print("Worst Sales Value:", worst_value)
+
+
+# Task 6. Count days with sales above monthly average
+
 sales = np.array([
     120, 150, 180, 90, 200,
     160, 140, 220, 110, 170
 ])
+
 sales_avg = np.mean(sales)
 above_monthly = sales[sales > sales_avg]
-print("sales avg is :=",sales_avg)
-print("above monthly is :=",above_monthly)
-print(len(above_monthly))
 
-# Task 7. Days with sales below 20,000 are considered 'Slow Days'. Count how many Slow Days occurred this month\]
-salary = np.array([
-    [10000 , 20000 , 30000],
-    [80000 , 10000 , 70000]
-])
-salary_below = salary[salary < 20000]
-print("below salary is :=" , salary_below)
-print(len(salary_below))
+print("\nTASK 6")
+print("Sales Average:", sales_avg)
+print("Above Average Sales:", above_monthly)
+print("Number of Days:", len(above_monthly))
 
-# Task 8. Filter and display all sales values that fall between 20,000 and 35,000 (use the & operator
-sales_values = np.array([
-    12000 , 13000, 14000 , 50000 , 40000 , 30000 , 21000 , 25000
-])
-filtered = sales_values[(sales_values > 20000) & (sales_values < 35000)]
-print(filtered)
 
-# Task 9. Display all days where sales were either below 10,000 OR above 40,000 (use the | operator)
+# Task 7. Count Slow Days (sales below 20,000)
+
 sales = np.array([
-    10000 , 12000 , 14000, 35000 , 26000 , 49000
+    [10000, 20000, 30000],
+    [80000, 10000, 70000]
 ])
-sales_days = sales[(sales > 10000) || (sales < 40000)]
-print("sales is :=",sales_days)
-print(len(sales_days)) 
 
-# Task 10. Using np.where(), create a label array : if sales >= 30,000 mark the day as 'Target Achieved', otherwise 'Target Missed'. Count how many days achieved the target.
-salary = np.array([
-    10000 , 20000 , 40000 , 60000 , 50000
+sales_below = sales[sales < 20000]
+
+print("\nTASK 7")
+print("Slow Day Sales:", sales_below)
+print("Number of Slow Days:", len(sales_below))
+
+
+# Task 8. Filter sales between 20,000 and 35,000
+
+sales_values = np.array([
+    12000, 13000, 14000, 50000,
+    40000, 30000, 21000, 25000
 ])
-sales = np.where(
-    salary >= 30000,
-    "target archieved",
-    "target missed")
-print(sales)
-# print(np.count)
 
-# Task 11. Compare the first 15 days vs the last 15 days — which half of the month generated more revenue? (Use slicing + sum.)
+filtered = sales_values[
+    (sales_values > 20000) & (sales_values < 35000)
+]
+
+print("\nTASK 8")
+print("Filtered Sales:", filtered)
+
+
+# Task 9. Sales below 10,000 OR above 40,000
+
+sales = np.array([
+    10000, 12000, 14000, 35000, 26000, 49000
+])
+
+sales_days = sales[
+    (sales < 10000) | (sales > 40000)
+]
+
+print("\nTASK 9")
+print("Selected Sales:", sales_days)
+print("Number of Selected Days:", len(sales_days))
+
+
+# Task 10. Create target labels using np.where()
+
+sales = np.array([
+    10000, 20000, 40000, 60000, 50000
+])
+
+target_labels = np.where(
+    sales >= 30000,
+    "Target Achieved",
+    "Target Missed"
+)
+
+target_count = np.count_nonzero(sales >= 30000)
+
+print("\nTASK 10")
+print("Target Labels:", target_labels)
+print("Target Achieved Days:", target_count)
+
+
+# Task 11. Compare first 15 days vs last 15 days
+
 sales = np.array([
     120, 150, 180, 200, 175, 160, 140, 190, 210, 180,
     170, 160, 200, 220, 190, 175, 185, 195, 210, 230,
     200, 180, 190, 220, 210, 200, 190, 180, 215, 250
 ])
+
 first_15 = sales[:15]
 last_15 = sales[15:]
 
 first_rev = np.sum(first_15)
 last_rev = np.sum(last_15)
 
-print("first 15 days revenue:", first_rev)
-print("last 15 days revenue:=" , last_rev)
+print("\nTASK 11")
+print("First 15 Days Revenue:", first_rev)
+print("Last 15 Days Revenue:", last_rev)
 
-# task 12  Sort the sales in descending order and display the Top 5 best sales days
+if first_rev > last_rev:
+    print("First Half Generated More Revenue")
+elif last_rev > first_rev:
+    print("Last Half Generated More Revenue")
+else:
+    print("Both Halves Generated Equal Revenue")
+
+
+# Task 12. Sort sales in descending order and display Top 5 days
+
 sales = np.array([
     120, 150, 180, 200, 175, 160, 140, 190, 210, 180,
     170, 160, 200, 220, 190, 175, 185, 195, 210, 230,
     200, 180, 190, 220, 210, 200, 190, 180, 215, 250
 ])
+
 sort_sales = np.sort(sales)[::-1]
-print(sort_sales)
+top_5_indices = np.argsort(sales)[::-1][:5]
 
-print(sort_sales[:5])
+print("\nTASK 12")
+print("Descending Sales:", sort_sales)
+print("Top 5 Sales:", sales[top_5_indices])
+print("Top 5 Day Numbers:", top_5_indices + 1)
 
-# Task 13. Sort the sales in ascending order and display the Bottom 3 worst sales days
+
+# Task 13. Sort sales in ascending order and display Bottom 3 days
+
 sales = np.array([
     120, 150, 180, 200, 175, 160, 140, 190, 210, 180,
     170, 160, 200, 220, 190, 175, 185, 195, 210, 230,
     200, 180, 190, 220, 210, 200, 190, 180, 215, 250
 ])
+
 sales_asc = np.sort(sales)
-print(sales_asc)
-print(sales_asc[:3])
+bottom_3_indices = np.argsort(sales)[:3]
 
-# Task 14. The store adds 5% GST on all sales. Create a new array with GST-inclusive values (use broadcasting — no loops allowed
+print("\nTASK 13")
+print("Ascending Sales:", sales_asc)
+print("Bottom 3 Sales:", sales[bottom_3_indices])
+print("Bottom 3 Day Numbers:", bottom_3_indices + 1)
+
+
+# Task 14. Add 5% GST using broadcasting
+
 sales = np.array([
     120, 150, 180, 200, 175, 160, 140, 190, 210, 180,
     170, 160, 200, 220, 190, 175, 185, 195, 210, 230,
     200, 180, 190, 220, 210, 200, 190, 180, 215, 250
 ])
-sales_sum = np.sum(sales)
-sales_GST = (sales * 1.05)
-print(sales_GST)
 
-# Task 15. Every alternate day (day 1, 3, 5, ...) the store ran an advertisement. Extract the sales of these alternate days using step slicing, and calculate their average. Compare it with the average of the non-advertisement days — did the advertisement work?
+sales_GST = sales * 1.05
+
+print("\nTASK 14")
+print("Original Sales:", sales)
+print("Sales Including GST:", sales_GST)
+
+
+# Task 15. Compare advertisement days and non-advertisement days
+
 sales = np.array([
     120, 150, 180, 200, 175, 160, 140, 190, 210, 180,
     170, 160, 200, 220, 190, 175, 185, 195, 210, 230,
     200, 180, 190, 220, 210, 200, 190, 180, 215, 250
 ])
-days = np.arange(1,31)
-print(days)
+
+days = np.arange(1, 31)
+
 alternate_sales = sales[0::2]
 nonalternate_sales = sales[1::2]
 
 alt_avg = np.mean(alternate_sales)
 non_alt_avg = np.mean(nonalternate_sales)
 
-print("alternate days :=" , alternate_sales)
-print("nonalternate days" , nonalternate_sales)
+print("\nTASK 15")
+print("Advertisement Days:", days[0::2])
+print("Non-Advertisement Days:", days[1::2])
+print("Advertisement Sales:", alternate_sales)
+print("Non-Advertisement Sales:", nonalternate_sales)
 
-print("alternate avg is :=",alt_avg)
-print("nonalternate avg is :=",non_alt_avg)
+print("Advertisement Average:", alt_avg)
+print("Non-Advertisement Average:", non_alt_avg)
 
-# Task 16. Replace all sales values below 10,000 with exactly 10,000 (assume a minimum guaranteed franchise income) using np.where(). Recalculate the new total revenue and compare it with the original.
+if alt_avg > non_alt_avg:
+    print("Advertisement Days Had Higher Average Sales")
+elif non_alt_avg > alt_avg:
+    print("Non-Advertisement Days Had Higher Average Sales")
+else:
+    print("Both Groups Had Equal Average Sales")
+
+
+# Task 16. Replace sales below 10,000 with exactly 10,000
+
 sales = np.array([
-    10000 , 20000 , 40000 , 60000 , 50000
+    9000, 20000, 40000, 60000, 50000
 ])
+
 replace_sales = np.where(
     sales < 10000,
     10000,
     sales
 )
 
-print("sales is :=" , sales)
-print("replace sales is" , replace_sales)
+original_total = np.sum(sales)
+replace_total = np.sum(replace_sales)
 
-replace_total = np.sum(sales)
+print("\nTASK 16")
+print("Original Sales:", sales)
+print("Replaced Sales:", replace_sales)
+print("Original Total:", original_total)
+print("New Total:", replace_total)
+print("Revenue Difference:", replace_total - original_total)
 
-print("replace total is :=" , replace_total)
 
-# Task 17. Reshape the 30-day sales array into a 6x5 matrix (6 weeks x 5 working days). Calculate the total sales of each week (use axis)
+# Task 17. Reshape the 30-day sales array into a 6x5 matrix
+
 sales = np.array([
     120, 150, 180, 200, 175, 160, 140, 190, 210, 180,
     170, 160, 200, 220, 190, 175, 185, 195, 210, 230,
     200, 180, 190, 220, 210, 200, 190, 180, 215, 250
 ])
-total_sum = sales.reshape(6 , 5)
-print(np.sum(total_sum , axis = 0))
-print(np.sum(total_sum , axis = 1))
 
-# Task 18. From the same 6x5 matrix, find the average sales for each weekday column — which weekday performs best?
+total_sum = sales.reshape(6, 5)
+
+print("\nTASK 17")
+print("Sales Matrix:")
+print(total_sum)
+print("Total Sales of Each Week:", np.sum(total_sum, axis=1))
+print("Total Sales of Each Weekday:", np.sum(total_sum, axis=0))
+
+
+# Task 18. Find average sales for each weekday column
+
 sales = np.array([
     120, 150, 180, 200, 175, 160, 140, 190, 210, 180,
     170, 160, 200, 220, 190, 175, 185, 195, 210, 230,
     200, 180, 190, 220, 210, 200, 190, 180, 215, 250
 ])
-total_sum = sales.reshape(6 , 5)
 
-week_avg = np.average(total_sum , axis = 0)
+total_sum = sales.reshape(6, 5)
 
+week_avg = np.average(total_sum, axis=0)
 
-print("total sum is :=",total_sum)
-print("first row ave is :=",week_avg)
+weekday_names = np.array([
+    "Weekday 1", "Weekday 2", "Weekday 3",
+    "Weekday 4", "Weekday 5"
+])
 
 best_day = np.argmax(week_avg)
 
-print("best day is :=",best_day)
-
+print("\nTASK 18")
+print("Sales Matrix:", total_sum)
+print("Weekday Average Sales:", week_avg)
+print("Best Performing Weekday:", weekday_names[best_day])
+print("Best Weekday Average:", week_avg[best_day])
