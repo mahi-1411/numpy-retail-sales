@@ -86,7 +86,7 @@ sales_below = sales[sales < 20000]
 
 print("\nTASK 7")
 print("Slow Day Sales:", sales_below)
-print("Number of Slow Days:", len(sales_below))
+print("Number of Slow sales values:", len(sales_below))
 
 
 # Task 8. Filter sales between 20,000 and 35,000
@@ -299,8 +299,8 @@ total_sum = sales.reshape(6, 5)
 week_avg = np.average(total_sum, axis=0)
 
 weekday_names = np.array([
-    "Weekday 1", "Weekday 2", "Weekday 3",
-    "Weekday 4", "Weekday 5"
+    "Monday", "Tuesday", "Wednesday",
+    "Thursday", "Friday"
 ])
 
 best_day = np.argmax(week_avg)
